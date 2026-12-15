@@ -27,6 +27,12 @@ class Ad(models.Model):
         default=ProjectType.COLLABORATION,
     )
     location = models.CharField("zona", max_length=100, blank=True)
+    looking_for_instruments = models.ManyToManyField(
+        "profiles.Instrument",
+        related_name="ads",
+        blank=True,
+        verbose_name="strumenti cercati",
+    )
     is_active = models.BooleanField("attivo", default=True)
     created_at = models.DateTimeField("creato il", auto_now_add=True)
     updated_at = models.DateTimeField("aggiornato il", auto_now=True)
