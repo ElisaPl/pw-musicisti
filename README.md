@@ -126,6 +126,33 @@ Già pronto e testato:
 Da fare (è il progetto!): tutti i modelli, gli endpoint e le schermate delle 4 aree,
 partendo dai mockup e da `docs/api-contratti.md`.
 
+## Schema del database
+
+Tabelle principali (i nomi sono quelli predefiniti di Django):
+
+| Tabella | Modello | Contenuto |
+|---|---|---|
+| `accounts_user` | `accounts.User` | Account: `email` unica per il login, password, nome, flag di permessi e date. |
+| `profiles_profile` | `profiles.Profile` | Profili: `user_id` → utente, `profile_type` (`artist` / `band`), `display_name`, `bio`, `location`, date. Un utente può avere più profili. |
+| `profiles_instrument` | `profiles.Instrument` | Strumenti predefiniti: `name` unico (34 voci caricate con migrazione). |
+| `profiles_profile_instruments` | — | Relazione N:N tra profili e strumenti (un profilo può avere 0 o più strumenti). |
+| `profiles_genre` | `profiles.Genre` | Generi musicali a due livelli: `name` unico, `parent_id` → genere principale (`NULL` per i 13 generi principali; 36 sottogeneri). |
+| `ads_ad` | `ads.Ad` | Annunci: `profile_id` → profilo, `title`, `description`, `project_type` (`stable` / `collaboration` / `event` / `other`), `location`, `is_active`, date. |
+| `ads_ad_looking_for_instruments` | — | Relazione N:N tra annunci e strumenti cercati (0 o più). |
+
+Relazioni principali:
+
+```text
+accounts_user 1 ── N profiles_profile
+profiles_profile N ── N profiles_instrument   (profiles_profile_instruments)
+profiles_profile 1 ── N ads_ad
+profiles_genre 1 ── N profiles_genre          (parent → sottogeneri)
+ads_ad N ── N profiles_instrument             (ads_ad_looking_for_instruments)
+```
+
+Le migrazioni in `backend/*/migrations/` sono la fonte di verità: per applicarle
+(anche in Docker) si usa `python manage.py migrate`.
+
 ## Come si lavora
 
 Il dettaglio è in [`docs/regole-git.md`](docs/regole-git.md). In breve:
