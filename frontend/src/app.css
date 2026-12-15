@@ -1,0 +1,30 @@
+/* Stili globali e "design token" condivisi.
+   Custode: chi ha il cappello front-end base. Le aree usano queste variabili
+   invece di scrivere colori a mano nei componenti. */
+:root {
+	--sfondo: #ffffff;
+	--sfondo-2: #f5f5f7;
+	--testo: #1d1d1f;
+	--testo-tenue: #6e6e73;
+	--bordo: #d2d2d7;
+	--accento: #4f46e5;
+	--errore: #c0392b;
+	--raggio: 10px;
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	color: var(--testo);
+	background: var(--sfondo);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+}
+
+main {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 1rem;
+}

@@ -1,0 +1,25 @@
+# Segreti e configurazione locale
+.env
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+backend/db.sqlite3
+backend/media/
+backend/staticfiles/
+
+# Node / SvelteKit
+node_modules/
+frontend/.svelte-kit/
+frontend/build/
+
+# Editor e sistema
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

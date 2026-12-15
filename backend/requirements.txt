@@ -1,0 +1,9 @@
+# Dipendenze del back-end. Per aggiungerne una: PR che tocca questo file (custode: infrastruttura).
+Django~=6.1.4
+djangorestframework~=3.18.3
+drf-spectacular~=0.30.0
+django-cors-headers~=4.9.0
+channels~=4.3.2
+channels-redis~=4.3.0
+daphne~=4.2.3
+psycopg[binary]~=3.3.10
