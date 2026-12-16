@@ -21,6 +21,7 @@ INSTRUMENTS = [
     "Mandolino",
     "Oboe",
     "Ocarina",
+    "Odorofono",
     "Organo",
     "Pianoforte",
     "Sintetizzatore",
