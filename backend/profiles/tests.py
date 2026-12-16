@@ -31,7 +31,7 @@ def test_profilo_puo_avere_zero_o_piu_strumenti():
 
 @pytest.mark.django_db
 def test_strumenti_predefiniti_presenti():
-    assert Instrument.objects.count() == 34
+    assert Instrument.objects.count() == 35
     assert Instrument.objects.filter(name="Violoncello barocco").exists()
 
 
